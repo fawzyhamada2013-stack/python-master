@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Python Academy PRO SAFE</title>
+
+<style>
+body{
+  font-family: Arial;
+  background:#0b1220;
+  color:white;
+  text-align:center;
+  margin:0;
+}
+
+.header{
+  background:#0f172a;
+  padding:12px;
+}
+
+.card{
+  width:420px;
+  margin:20px auto;
+  background:#1e293b;
+  padding:15px;
+  border-radius:12px;
+}
+
+button{
+  padding:10px;
+  margin:5px;
+  background:#22c55e;
+  border:none;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="header">🐍 Python Academy PRO (SAFE)</div>
+
+<!-- LOGIN -->
+<div class="card" id="loginBox">
+<h3>تسجيل الدخول</h3>
+<input id="userInput" placeholder="اسم المستخدم"><br><br>
+<button onclick="login()">دخول</button>
+</div>
+
+<!-- INTRO -->
+<div class="card hidden" id="introBox">
+<h3>📘 شرح Python</h3>
+<p>
+Python لغة برمجة سهلة وقوية تستخدم في الذكاء الاصطناعي وتطوير المواقع.
+</p>
+<button onclick="start()">ابدأ</button>
+</div>
+
+<!-- APP -->
+<div class="card hidden" id="appBox">
+
+<h3>مرحبًا 👋 <span id="name"></span></h3>
+
+<p>Level: <span id="level">1</span>/10</p>
+<p>Score: <span id="score">0</span></p>
+
+<hr>
+
+<h3 id="q"></h3>
+<div id="answers"></div>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+
+"use strict"; // يمنع أخطاء صامتة
+
+let user = "";
+let level = 1;
+let i = 0;
+let score = 0;
+
+/* أسئلة مضمونة بدون تعقيد */
+const levels = [
+[
+{q:"print() تستخدم لعرض؟",a:["نعم","لا","ربما"],c:0},
+{q:"Python لغة؟",a:["برمجة","لعبة","صوت"],c:0},
+{q:"5+3=?",a:["8","7","6"],c:0},
+{q:"input() لإدخال؟",a:["نعم","لا","صعب"],c:0},
+{q:"variable تخزن؟",a:["نعم","لا","صوت"],c:0},
+{q:"list تعني؟",a:["قائمة","رقم","شرط"],c:0},
+{q:"True يعني؟",a:["صح","خطأ","صفر"],c:0},
+{q:"if تستخدم؟",a:["شرط","حلقة","صوت"],c:0},
+{q:"loop يعني؟",a:["تكرار","حذف","عرض"],c:0},
+{q:"Python سهلة؟",a:["نعم","لا","مستحيل"],c:0}
+]
+];
+
+/* LOGIN */
+function login(){
+user = document.getElementById("userInput").value.trim();
+
+if(user === ""){
+alert("اكتب اسمك");
+return;
+}
+
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("introBox").classList.remove("hidden");
+}
+
+/* START */
+function start(){
+document.getElementById("introBox").classList.add("hidden");
+document.getElementById("appBox").classList.remove("hidden");
+
+document.getElementById("name").innerText = user;
+
+load();
+}
+
+/* LOAD QUESTION */
+function load(){
+let q = levels[level-1][i];
+
+document.getElementById("q").innerText = q.q;
+
+let box = document.getElementById("answers");
+box.innerHTML = "";
+
+q.a.forEach((a,n)=>{
+let btn = document.createElement("button");
+btn.innerText = a;
+
+btn.onclick = function(){
+check(n);
+};
+
+box.appendChild(btn);
+});
+}
+
+/* CHECK ANSWER */
+function check(n){
+let q = levels[level-1][i];
+
+if(n === q.c){
+score++;
+document.getElementById("result").innerText = "✔ صحيح";
+}else{
+document.getElementById("result").innerText = "❌ خطأ";
+}
+
+i++;
+
+if(i >= 10){
+alert("انتهى Level 1");
+return;
+}
+
+document.getElementById("score").innerText = score;
+
+load();
+}
+
+</script>
+
+</body>
+</html>
